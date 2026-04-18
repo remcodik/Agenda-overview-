@@ -1659,9 +1659,15 @@
 
     grid.addEventListener('touchend', () => {
       if (!touchEl) return;
+      const wasDragging = !!clone;
       touchEl.classList.remove('dragging');
       clone?.remove(); clone = null;
-      persistIconOrder(grid);
+      if (wasDragging) {
+        persistIconOrder(grid);
+      } else {
+        // Was een tik, geen drag → click event handmatig afvuren
+        touchEl.click();
+      }
       touchEl = null;
     }, {passive: true});
   }
